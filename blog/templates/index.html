@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moliya.Uz</title>
+<style>
+:root{--g:#0f7a4f;--g2:#12915d;--dark:#0a3d2a;--soft:#eaf7f0;--bg:#f5faf7;--line:#e0eee6;--mut:#64796f;--red:#d64545;--shadow:0 8px 28px rgba(10,61,42,.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#132a20;line-height:1.5}
+a{color:var(--g);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+.bar{max-width:1200px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:800;color:var(--dark)}
+.logo img{width:36px;height:36px}.logo span{color:var(--g2)}
+nav{display:flex;gap:4px;margin-left:12px;flex:1;overflow-x:auto}
+nav a{padding:7px 12px;border-radius:10px;color:var(--mut);font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft);color:var(--g)}
+main{max-width:1200px;margin:auto;padding:22px 20px 40px}
+section{margin-top:34px}
+h2{font-size:21px;color:var(--dark)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:var(--g);color:#fff;cursor:pointer}
+.btn:hover{background:var(--dark)}
+.btn.light{background:var(--soft);color:var(--g)}.btn.light:hover{background:#d5efe1}
+.btn.white{background:#fff;color:var(--g)}.btn.white:hover{background:#e7f7ee}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:9px}
+.btn.danger{background:#fdeeee;color:var(--red)}
+.hero{background:linear-gradient(125deg,#0a5236,#12915d 70%,#22b573);color:#fff;border-radius:26px;padding:32px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;box-shadow:0 18px 40px rgba(15,122,79,.25)}
+.hero img{width:100%;max-width:360px;justify-self:end}
+.hero small{opacity:.85;font-size:15px}
+.balance{font-size:clamp(30px,6vw,48px);font-weight:800;margin:4px 0 2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1.4fr 1fr}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.stat b{display:block;font-size:25px;margin-top:4px}
+.stat em{font-style:normal;color:var(--mut);font-size:14px}
+.plus{color:var(--g2)}.minus{color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.pcard{border-radius:18px;padding:20px;color:#fff;min-height:178px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#0f7a4f,#0a3d2a);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.pcard::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.09);right:-45px;top:-55px}
+.pcard.humo{background:linear-gradient(135deg,#1f8f66,#14613f)}.pcard.uzcard{background:linear-gradient(135deg,#0e7490,#134e4a)}
+.pcard.uzum{background:linear-gradient(135deg,#7c3aed,#4c1d95)}.pcard.visa{background:linear-gradient(135deg,#1e40af,#172554)}
+.pcard.mastercard{background:linear-gradient(135deg,#b45309,#7c2d12)}.pcard.unionpay{background:linear-gradient(135deg,#be123c,#4c0519)}
+.pcard.naqd{background:linear-gradient(135deg,#65a30d,#365314)}
+.pcard .row{display:flex;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.pcard .num{letter-spacing:3px;font-size:17px;opacity:.9}
+.pcard .sum{font-size:23px;font-weight:800}
+.pcard button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer}
+.add{border:2px dashed #a9d8c1;border-radius:18px;min-height:178px;background:#fff;color:var(--g);font-weight:700;cursor:pointer}
+.chart{display:flex;align-items:flex-end;gap:14px;height:220px;margin-top:16px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;font-size:13px;color:var(--mut)}
+.bars{flex:1;display:flex;align-items:flex-end;gap:5px;width:100%;justify-content:center}
+.bars i{width:40%;max-width:24px;border-radius:6px 6px 0 0;min-height:3px;background:var(--g2)}
+.bars i.e{background:#f4a261}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.prog{height:9px;border-radius:9px;background:var(--soft);overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#12915d,#5fd39a);border-radius:9px}
+.cat{margin-top:12px;font-size:14px}.cat div:first-child{display:flex;justify-content:space-between;gap:8px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.filters input,.filters select{padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.filters input{flex:1;min-width:180px}
+.tablewrap{overflow-x:auto;max-height:520px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th{text-align:left;color:var(--mut);font-weight:600;padding:9px;border-bottom:2px solid var(--line);position:sticky;top:0;background:#fff}
+td{padding:11px 9px;border-bottom:1px solid var(--line)}
+td.sum{text-align:right;font-weight:700;white-space:nowrap}
+.two{grid-template-columns:1fr 1fr}
+.banner{display:block;width:100%;height:auto;aspect-ratio:5/2;border-radius:12px;margin-bottom:12px}
+.list{list-style:none;max-height:300px;overflow-y:auto}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.list small{display:block;color:var(--mut)}.list b{white-space:nowrap}
+.avatar{width:80px;height:80px}
+.goalicon{font-size:30px}
+.article img{width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:10px}
+.article .emoji{font-size:40px;background:var(--soft);border-radius:12px;text-align:center;padding:18px;margin-bottom:10px}
+.toast{padding:12px 16px;border-radius:12px;margin-bottom:10px;font-weight:600;background:#e3f6ec;color:#0b5e3d;border:1px solid #bde5cf}
+.toast.error{background:#fdeeee;color:#a32f2f;border-color:#f5caca}
+.bday{background:linear-gradient(90deg,#fff7d6,#eafbe7);border:1px solid #f4dc8a;border-radius:16px;padding:16px 20px;margin-bottom:16px;font-weight:700}
+dialog{margin:auto;border:0;border-radius:20px;padding:24px;width:min(440px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(6,40,27,.5)}
+dialog h3{margin-bottom:6px;color:var(--dark)}
+dialog label{display:block;font-weight:600;font-size:14px;margin-top:11px}
+dialog input,dialog select{width:100%;padding:10px 12px;border:1px solid #cfe3d8;border-radius:11px;margin-top:4px;background:#fff}
+dialog .actions{justify-content:flex-end}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.empty{color:var(--mut);text-align:center;padding:24px}
+.profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.profile span{display:block;color:var(--mut);font-size:13px}
+footer{text-align:center;padding:24px;color:var(--mut);border-top:1px solid var(--line);background:#fff;font-size:14px}
+:focus-visible{outline:3px solid #5fd39a;outline-offset:2px}
+@media(max-width:820px){.two,.hero,.g2,.g3{grid-template-columns:1fr}.hero img{display:none}.hero{padding:22px}
+ .bar{flex-wrap:wrap;gap:8px}.logo{flex:1}nav{order:3;width:100%;flex:none;margin:0}html{scroll-padding-top:125px}}
+[hidden]{display:none!important}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(140deg,#0a5236,#12915d 70%,#22b573)}
+#auth form{background:#fff;border-radius:22px;padding:28px;width:min(430px,100%)}
+#auth label{display:block;font-weight:600;font-size:14px;margin-top:11px}
+#auth input,#auth select{width:100%;padding:11px 12px;border:1px solid #cfe3d8;border-radius:11px;margin-top:4px;background:#fff}
+#auth .btn{width:100%;justify-content:center;margin-top:18px}
+#auth a{display:block;text-align:center;margin-top:12px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="auth">
+ <form id="loginForm">
+  <h2>💚 Moliya.Uz — Kirish</h2>
+  <label>Email yoki telefon<input name="login" value="demo@moliya.uz" required></label>
+  <label>Parol<input type="password" name="password" value="Moliya2026!" required></label>
+  <button class="btn">Kirish</button><a href="#" id="toReg">Ro'yxatdan o'tish</a>
+ </form>
+ <form id="regForm" hidden>
+  <h2>Ro'yxatdan o'tish</h2>
+  <label>Ismingiz<input name="name" value="Aziz" required></label>
+  <label>Email<input type="email" name="email" value="aziz@moliya.uz" required></label>
+  <label>Telefon<input name="phone" value="+998 90 123 45 67" required></label>
+  <label>Tug'ilgan sana<input type="date" name="birth" value="2000-05-15" required></label>
+  <label>Jinsi<select name="gender"><option>Erkak</option><option>Ayol</option></select></label>
+  <label>Parol<input type="password" name="password" value="Moliya2026!" minlength="8" required></label>
+  <button class="btn">Ro'yxatdan o'tish</button><a href="#" id="toLogin">Hisobim bor</a>
+ </form>
+</div>
+<div id="app" hidden>
+<header><div class="bar"><a href="#bosh" class="logo"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='11' fill='%230f7a4f'/><path d='M8 29V12l12 11 12-11v17' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/></svg>" alt=""><b>Moliya<span>.Uz</span></b></a>
+<nav><a href="#bosh">Bosh sahifa</a><a href="#kartalar">Kartalar</a><a href="#daromad-xarajat">Daromad/Xarajat</a><a href="#tahlil">Tahlil</a><a href="#amaliyotlar">Amaliyotlar</a><a href="#maqsadlar">Maqsadlar</a><a href="#maslahatlar">Maslahatlar</a><a href="#profil">Profil</a></nav>
+<button class="btn light small" id="logout">Chiqish</button></div></header>
+<main>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="bday" class="bday" hidden></div>
+<div id="bosh" class="hero"><div><small id="hello"></small><div class="balance"><span id="balance"></span></div><small id="count"></small>
+<div class="actions"><button class="btn white" data-op="income">＋ Daromad</button><button class="btn white" data-op="expense">− Xarajat</button><button class="btn white" data-open="transfer">⇄ O'tkazma</button><button class="btn white" data-open="card">💳 Karta qo'shish</button></div></div>
+<img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 240'><circle cx='200' cy='120' r='110' fill='%23fff' opacity='.10'/><circle cx='300' cy='50' r='40' fill='%23fff' opacity='.10'/><g transform='rotate(-10 150 110)'><rect x='60' y='55' width='190' height='115' rx='16' fill='%23fff'/><rect x='80' y='80' width='32' height='24' rx='5' fill='%23f4c752'/><rect x='80' y='125' width='120' height='9' rx='4' fill='%23bfe6d2'/><rect x='80' y='143' width='70' height='9' rx='4' fill='%23dcf2e7'/><circle cx='218' cy='85' r='13' fill='%2312915d'/></g><rect x='215' y='150' width='28' height='60' rx='6' fill='%23a7f3d0'/><rect x='251' y='125' width='28' height='85' rx='6' fill='%23d9f99d'/><rect x='287' y='95' width='28' height='115' rx='6' fill='%23fff'/><g fill='%23f4c752' stroke='%23d9a520' stroke-width='3'><ellipse cx='80' cy='207' rx='32' ry='10'/><ellipse cx='80' cy='194' rx='32' ry='10'/><ellipse cx='80' cy='181' rx='32' ry='10'/></g></svg>" alt="Karta va grafik"></div>
+<section class="grid g3" id="stats"></section>
+<section id="kartalar"><div class="head"><h2>Mening kartalarim</h2><button class="btn" data-open="card">＋ Yangi karta</button></div><div class="cards" id="cards"></div></section>
+<section id="daromad-xarajat"><div class="head"><h2>Daromadlar va xarajatlar (30 kun)</h2></div><div class="grid two">
+<div class="box"><img class="banner" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 240' preserveAspectRatio='xMidYMid slice'><rect width='100%25' height='100%25' fill='%23eaf7f0'/><rect x='150' y='160' width='42' height='50' rx='8' fill='%2312915d'/><rect x='215' y='130' width='42' height='80' rx='8' fill='%2312915d'/><rect x='280' y='105' width='42' height='105' rx='8' fill='%2312915d'/><rect x='345' y='70' width='42' height='140' rx='8' fill='%2312915d'/><rect x='410' y='30' width='42' height='180' rx='8' fill='%2312915d'/><path d='M140 150L450 30M410 30h45v42' fill='none' stroke='%230a3d2a' stroke-width='10' stroke-linecap='round'/></svg>" alt="Daromad"><div class="head"><h2 class="plus" id="inTotal"></h2><button class="btn small" data-op="income">＋ Daromad</button></div><ul class="list" id="inList"></ul></div>
+<div class="box"><img class="banner" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 240' preserveAspectRatio='xMidYMid slice'><rect width='100%25' height='100%25' fill='%23fff3e8'/><rect x='150' y='30' width='42' height='180' rx='8' fill='%23f4a261'/><rect x='215' y='70' width='42' height='140' rx='8' fill='%23f4a261'/><rect x='280' y='105' width='42' height='105' rx='8' fill='%23f4a261'/><rect x='345' y='130' width='42' height='80' rx='8' fill='%23f4a261'/><rect x='410' y='160' width='42' height='50' rx='8' fill='%23f4a261'/><path d='M160 20L460 145M420 148h45v-42' fill='none' stroke='%23b4532a' stroke-width='10' stroke-linecap='round'/></svg>" alt="Xarajat"><div class="head"><h2 class="minus" id="exTotal"></h2><button class="btn small" data-op="expense">＋ Xarajat</button></div><ul class="list" id="exList"></ul></div></div></section>
+<section id="tahlil" class="grid g2"><div class="box"><h2>Oxirgi 6 oy</h2><div class="chart" id="chart"></div><div class="legend"><span><i style="background:#12915d"></i>Daromad</span><span><i style="background:#f4a261"></i>Xarajat</span></div></div><div class="box"><h2>Xarajatlar (30 kun)</h2><div id="bycat"></div></div></section>
+<section id="amaliyotlar"><div class="head"><h2>Amaliyotlar</h2><div><button class="btn light" data-open="category">＋ Turkum</button> <button class="btn light" id="csv">⬇ CSV</button> <button class="btn" data-op="expense">＋ Amaliyot</button></div></div>
+<div class="box"><div class="filters"><input id="search" type="search" placeholder="Qidirish…"><select id="kindFilter"><option value="">Barchasi</option><option value="income">Daromad</option><option value="expense">Xarajat</option><option value="transfer">O'tkazma</option><option value="bonus">Bonus</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Sana</th><th>Turkum</th><th>Izoh</th><th>Karta</th><th style="text-align:right">Summa</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
+<section id="maqsadlar"><div class="head"><h2>Jamg'arma maqsadlari</h2><button class="btn" data-open="goal">＋ Maqsad</button></div><div class="grid g3" id="goals"></div></section>
+<section id="maslahatlar"><div class="head"><h2>Yangiliklar va maslahatlar</h2></div><div class="grid g3">
+<article class="box article"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 240' preserveAspectRatio='xMidYMid slice'><rect width='100%25' height='100%25' fill='%23eaf7f0'/><circle cx='300' cy='120' r='90' fill='%2312915d'/><path d='M300 120V30A90 90 0 0 1 300 210Z' fill='%23a7f3d0'/><path d='M300 120L300 210A90 90 0 0 1 222 165Z' fill='%23f4c752'/></svg>" alt=""><b>50/30/20 qoidasi</b><p class="hint">Daromadning yarmini ehtiyojlarga, 30 foizini istaklarga, 20 foizini jamg'armaga ajrating.</p></article>
+<article class="box article"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 240' preserveAspectRatio='xMidYMid slice'><rect width='100%25' height='100%25' fill='%23eaf7f0'/><path d='M300 25l95 35v60c0 55-40 85-95 100-55-15-95-45-95-100V60z' fill='%2312915d'/><ellipse cx='300' cy='165' rx='55' ry='16' fill='%23f4c752' stroke='%23d9a520' stroke-width='5'/><ellipse cx='300' cy='140' rx='55' ry='16' fill='%23f4c752' stroke='%23d9a520' stroke-width='5'/><ellipse cx='300' cy='115' rx='55' ry='16' fill='%23f4c752' stroke='%23d9a520' stroke-width='5'/></svg>" alt=""><b>Favqulodda zaxira</b><p class="hint">3–6 oylik xarajatga teng zaxira yig'ing.</p></article>
+<article class="box article"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 240' preserveAspectRatio='xMidYMid slice'><rect width='100%25' height='100%25' fill='%23eaf7f0'/><rect x='160' y='50' width='280' height='150' rx='20' fill='%230f7a4f'/><rect x='190' y='85' width='45' height='34' rx='6' fill='%23f4c752'/><rect x='190' y='155' width='150' height='12' rx='6' fill='%23fff'/><rect x='380' y='140' width='90' height='70' rx='12' fill='%230a3d2a'/><path d='M400 142v-22a25 25 0 0 1 50 0v22' fill='none' stroke='%230a3d2a' stroke-width='12'/></svg>" alt=""><b>Karta xavfsizligi</b><p class="hint">SMS kod, PIN va CVV ni hech kimga aytmang.</p></article></div></section>
+<section id="profil"><div class="head"><h2>Profil</h2></div><div class="box profile" id="profile"></div></section>
+</main>
+<footer>Moliya.Uz — namoyish versiyasi. Ma'lumotlar faqat shu brauzerda saqlanadi, haqiqiy pul o'tkazilmaydi.</footer>
+<dialog id="operation">
+  <form>
+    <h3>Yangi amaliyot</h3>
+    <label>Turi<select name="kind" id="opKind"><option value="expense">Xarajat</option><option value="income">Daromad</option></select></label>
+    <label>Summa (so'm)<input name="amount" class="money" inputmode="numeric" value="100 000" required></label>
+    <label>Turkum<select name="category" id="opCat"></select></label>
+    <label>Karta<select name="card" class="cardsel"></select></label>
+    <label>Sana<input type="date" name="date" required></label>
+    <label>Izoh<input name="note" maxlength="120" value="Kundalik amaliyot"></label>
+    <div class="actions"><button type="button" class="btn light" data-close>Bekor qilish</button><button class="btn">Saqlash</button></div>
+  </form>
+</dialog>
+<dialog id="card">
+  <form>
+    <h3>Karta qo'shish</h3>
+    <label>Karta turi<select name="type"><option value="uzum">Uzum karta</option><option value="humo">Humo</option><option value="uzcard">Uzcard</option><option value="visa">Visa</option><option value="mastercard">Mastercard</option><option value="unionpay">UnionPay</option><option value="naqd">Naqd pul</option></select></label>
+    <label>Karta nomi<input name="name" maxlength="40" required value="Uzum qo'shimcha"></label>
+    <label>Oxirgi 4 raqam<input name="number" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" value="8899"></label>
+    <label>Amal muddati<input name="expiry" id="expiry" maxlength="5" value="12/29"></label>
+    <label>Hozirgi balans (so'm)<input name="balance" class="money" inputmode="numeric" required value="1 000 000"></label>
+    <p class="hint">🔒 To'liq karta raqami, CVV va SMS kod hech qachon so'ralmaydi.</p>
+    <div class="actions"><button type="button" class="btn light" data-close>Bekor qilish</button><button class="btn">Qo'shish</button></div>
+  </form>
+</dialog>
+<dialog id="transfer">
+  <form>
+    <h3>Kartalar orasida o'tkazma</h3>
+    <label>Qaysi kartadan<select name="source" class="cardsel"></select></label>
+    <label>Qaysi kartaga<select name="target" class="cardsel"></select></label>
+    <label>Summa (so'm)<input name="amount" class="money" inputmode="numeric" value="100 000" required></label>
+    <label>Izoh<input name="note" maxlength="120" value="Kartaga o'tkazma"></label>
+    <div class="actions"><button type="button" class="btn light" data-close>Bekor qilish</button><button class="btn">O'tkazish</button></div>
+  </form>
+</dialog>
+<dialog id="goal">
+  <form>
+    <h3>Yangi maqsad</h3>
+    <label>Nomi<input name="name" maxlength="60" value="Yangi telefon" required></label>
+    <label>Belgi<select name="icon"><option>🎯</option><option>🏠</option><option>🚗</option><option>💻</option><option>✈️</option><option>🎓</option><option>💍</option></select></label>
+    <label>Kerakli summa<input name="target" class="money" inputmode="numeric" value="8 000 000" required></label>
+    <label>Hozir yig'ilgan<input name="saved" class="money" inputmode="numeric" value="1 000 000"></label>
+    <div class="actions"><button type="button" class="btn light" data-close>Bekor qilish</button><button class="btn">Qo'shish</button></div>
+  </form>
+</dialog>
+<dialog id="goalAdd">
+  <form id="goalAddForm">
+    <h3>Maqsadga yig'ilgan summa</h3>
+    <label>Summa (so'm)<input name="amount" class="money" inputmode="numeric" value="500 000" required></label>
+    <p class="hint">Bu faqat maqsad hisobi, karta balansi o'zgarmaydi.</p>
+    <div class="actions"><button type="button" class="btn light" data-close>Bekor qilish</button><button class="btn">Saqlash</button></div>
+  </form>
+</dialog>
+<dialog id="category">
+  <form>
+    <h3>Yangi turkum</h3>
+    <label>Nomi<input name="name" maxlength="40" value="Sovg'alar" required></label>
+    <label>Turi<select name="kind"><option value="expense">Xarajat</option><option value="income">Daromad</option></select></label>
+    <label>Belgi (emoji)<input name="icon" maxlength="8" value="🛍️" required></label>
+    <div class="actions"><button type="button" class="btn light" data-close>Bekor qilish</button><button class="btn">Qo'shish</button></div>
+  </form>
+</dialog>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const MIN = 20000000, BONUS = 50000, KEY = "moliyaUz1";
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => Number(String(v).replace(/\D/g, ""));
+const iso = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const today = iso(new Date()), ago = iso(new Date(Date.now() - 30 * 864e5));
+const ru = d => d.split("-").reverse().join(".");
+const TYPES = {humo:"Humo", uzcard:"Uzcard", uzum:"Uzum karta", visa:"Visa", mastercard:"Mastercard", unionpay:"UnionPay", naqd:"Naqd pul"};
+const KINDS = {income:"Daromad", expense:"Xarajat", transfer:"O'tkazma", bonus:"Bonus"};
+function seed() {
+  const s = {nextId: 100, user: {name:"Aziz", email:"demo@moliya.uz", phone:"+998 90 123 45 67", birth:"2000-05-15", gender:"Erkak"}, bonusYear: 0,
+    cards: [[1,"humo","Humo asosiy","4821","09/29",10450000],[2,"uzcard","Uzcard oylik","1307","04/28",7300000],[3,"uzum","Uzum karta","7755","11/28",4750000],[4,"visa","Visa sayohat","9042","06/30",3500000]]
+      .map(([id,type,name,last4,expiry,balance]) => ({id,type,name,last4,expiry,balance})), primary: 1,
+    cats: [["💼 Oylik maosh","income"],["🧑‍💻 Frilans","income"],["🎁 Sovg'a","income"],["🛒 Oziq-ovqat","expense"],["🏠 Ijara","expense"],["💡 Kommunal","expense"],["🚕 Transport","expense"],["🍽️ Kafe va restoran","expense"],["📱 Internet va aloqa","expense"],["💊 Sog'liq","expense"],["🎬 Ko'ngilochar","expense"]].map(([name,kind]) => ({name,kind})),
+    goals: [[11,"💻","Yangi noutbuk",12000000,7800000],[12,"🕌","Sayohat: Samarqand",4000000,2600000],[13,"🚗","Avtomobil",150000000,38000000]].map(([id,icon,name,target,saved]) => ({id,icon,name,target,saved})),
+    tx: []};
+  const plan = [["income",0,12000000,5,"Oylik maosh",1],["income",1,2500000,14,"Buyurtma to'lovi",2],["expense",4,3000000,3,"Uy ijarasi",1],["expense",3,1800000,8,"Supermarket",2],["expense",6,450000,11,"Taksi va metro",3],["expense",5,620000,16,"Svet, gaz, suv",1],["expense",7,700000,19,"Tushlik",3],["expense",8,180000,21,"Internet tarifi",1],["expense",9,350000,23,"Dorixona",2]];
+  const now = new Date();
+  for (let m = 0; m < 6; m++) plan.forEach(([kind,c,amount,day,note,card]) => {
+    const date = iso(new Date(now.getFullYear(), now.getMonth() - m, day));
+    if (date <= today) s.tx.push({id: s.nextId++, kind, cat: s.cats[c].name, amount: amount - m % 3 * Math.round(amount * .03), note, card, date});
+  });
+  return s;
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!S) S = seed();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const card = id => S.cards.find(c => c.id === Number(id));
+const total = () => S.cards.reduce((a, c) => a + c.balance, 0);
+const sum = a => a.reduce((x, t) => x + t.amount, 0);
+function say(text, bad) { const t = $("#toast"); t.textContent = text; t.className = "toast" + (bad ? " error" : ""); t.hidden = false; scrollTo(0, 0); }
+function birthdayBonus() {
+  const year = Number(today.slice(0, 4));
+  const leap = new Date(year, 1, 29).getMonth() === 1;
+  let md = S.user.birth.slice(5);
+  if (md === "02-29" && !leap) md = "02-28";
+  if (md !== today.slice(5) || S.bonusYear === year) return;
+  const c = card(S.primary);
+  c.balance += BONUS; S.bonusYear = year;
+  S.tx.push({id: S.nextId++, kind:"bonus", amount: BONUS, note:"🎂 Tug'ilgan kun bonusi", card: c.id, date: today});
+  $("#bday").textContent = `🎉 Tug'ilgan kuningiz bilan! Kartangizga ${fmt(BONUS)} so'm bonus yozildi.`;
+  $("#bday").hidden = false;
+}
+function render() {
+  const u = S.user, tx = [...S.tx].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+  $("#hello").textContent = `Assalomu alaykum, ${u.name}! Umumiy balansingiz`;
+  $("#balance").textContent = fmt(total()) + " so'm";
+  $("#count").textContent = S.cards.length + " ta karta";
+  const month = tx.filter(t => t.date.slice(0, 7) === today.slice(0, 7));
+  const inc = sum(month.filter(t => t.kind === "income" || t.kind === "bonus")), exp = sum(month.filter(t => t.kind === "expense"));
+  $("#stats").innerHTML = [["📈 Shu oydagi daromad", "+" + fmt(inc), "plus"], ["📉 Shu oydagi xarajat", "−" + fmt(exp), "minus"], ["🏦 Shu oydagi farq", (inc < exp ? "−" : "") + fmt(Math.abs(inc - exp)), inc < exp ? "minus" : "plus"]]
+    .map(([a, b, c]) => `<div class="box stat"><em>${a}</em><b class="${c}">${b} so'm</b></div>`).join("");
+  $("#cards").innerHTML = S.cards.map(c => `<div class="pcard ${c.type}"><div class="row"><strong>${TYPES[c.type]}</strong><span>${c.id === S.primary ? "★ Asosiy" : ""}</span></div><div class="num">•••• •••• •••• ${esc(c.last4)}</div><div class="sum">${fmt(c.balance)} so'm</div><div class="row"><small>${esc(c.name)} · ${esc(c.expiry)}</small><span>${c.id === S.primary ? "" : `<button data-primary="${c.id}">★</button> `}<button data-delcard="${c.id}">O'chirish</button></span></div></div>`).join("");
+  const recent = tx.filter(t => t.date >= ago && t.date <= today);
+  for (const [kinds, list, tot, sign, cls] of [[["income","bonus"], "#inList", "#inTotal", "+", "plus"], [["expense"], "#exList", "#exTotal", "−", "minus"]]) {
+    const rows = recent.filter(t => kinds.includes(t.kind));
+    $(tot).textContent = sign + fmt(sum(rows));
+    $(list).innerHTML = rows.map(t => `<li><span>${esc(t.cat || "🎂 Bonus")}<small>${ru(t.date)} · ${esc(card(t.card).name)}</small></span><b class="${cls}">${sign}${fmt(t.amount)}</b></li>`).join("") || "<li>Hali yo'q.</li>";
+  }
+  const by = {};
+  recent.filter(t => t.kind === "expense").forEach(t => by[t.cat] = (by[t.cat] || 0) + t.amount);
+  const all = Object.values(by).reduce((a, b) => a + b, 0) || 1;
+  $("#bycat").innerHTML = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([n, v]) => `<div class="cat"><div><span>${esc(n)}</span><b>${fmt(v)}</b></div><div class="prog"><i style="width:${v / all * 100}%"></i></div></div>`).join("");
+  const now = new Date(), names = ["Yan","Fev","Mar","Apr","May","Iyun","Iyul","Avg","Sen","Okt","Noy","Dek"];
+  const data = [5,4,3,2,1,0].map(i => { const d = new Date(now.getFullYear(), now.getMonth() - i, 1), m = tx.filter(t => t.date.startsWith(iso(d).slice(0, 7))); return {l: names[d.getMonth()], i: sum(m.filter(t => t.kind === "income" || t.kind === "bonus")), e: sum(m.filter(t => t.kind === "expense"))}; });
+  const max = Math.max(1, ...data.flatMap(d => [d.i, d.e]));
+  $("#chart").innerHTML = data.map(d => `<div class="col"><div class="bars"><i style="height:${d.i / max * 100}%" title="${fmt(d.i)}"></i><i class="e" style="height:${d.e / max * 100}%" title="${fmt(d.e)}"></i></div>${d.l}</div>`).join("");
+  $("#rows").innerHTML = tx.map(t => `<tr data-kind="${t.kind}"><td>${ru(t.date)}</td><td>${esc(t.cat || KINDS[t.kind])}</td><td>${esc(t.note || "—")}</td><td>${esc(card(t.card).name)}${t.to ? " → " + esc(card(t.to).name) : ""}</td><td class="sum ${t.kind === "expense" ? "minus" : t.kind === "transfer" ? "" : "plus"}">${t.kind === "expense" ? "−" : t.kind === "transfer" ? "" : "+"}${fmt(t.amount)}</td><td>${t.kind === "bonus" ? "" : `<button class="btn danger small" data-deltx="${t.id}">✕</button>`}</td></tr>`).join("");
+  $("#goals").innerHTML = S.goals.map(g => { const p = Math.min(100, Math.floor(g.saved * 100 / g.target)); return `<div class="box"><div class="goalicon">${esc(g.icon)}</div><b>${esc(g.name)}</b><div class="prog"><i style="width:${p}%"></i></div><p class="hint">${fmt(g.saved)} / ${fmt(g.target)} so'm · ${p}%</p><div class="actions"><button class="btn light small" data-goal="${g.id}">＋ Yig'ildi</button><button class="btn danger small" data-delgoal="${g.id}">O'chirish</button></div></div>`; }).join("");
+  const b = new Date(u.birth), age = now.getFullYear() - b.getFullYear() - (today.slice(5) < u.birth.slice(5) ? 1 : 0);
+  $("#profile").innerHTML = `<div><img class="avatar" src="${u.gender === "Ayol" ? "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='xMidYMid slice'><rect width='100%25' height='100%25' fill='%23eaf7f0'/><path d='M35 200q5-70 65-70t65 70z' fill='%230f7a4f'/><circle cx='100' cy='80' r='42' fill='%23f1c7a2'/><path d='M48 125q-10-100 52-100t52 100h-22V60H70v65z' fill='%233b2418'/><circle cx='85' cy='82' r='4'/><circle cx='115' cy='82' r='4'/><path d='M85 100q15 12 30 0' fill='none' stroke='%237a3b2a' stroke-width='4' stroke-linecap='round'/></svg>" : "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='xMidYMid slice'><rect width='100%25' height='100%25' fill='%23eaf7f0'/><path d='M35 200q5-70 65-70t65 70z' fill='%230f7a4f'/><circle cx='100' cy='80' r='42' fill='%23f1c7a2'/><path d='M55 62q0-35 45-35t45 35q-25-18-90 0z' fill='%232d2018'/><circle cx='85' cy='82' r='4'/><circle cx='115' cy='82' r='4'/><path d='M85 100q15 12 30 0' fill='none' stroke='%237a3b2a' stroke-width='4' stroke-linecap='round'/></svg>"}" alt="Avatar"></div>` + [["Ism",u.name],["Email",u.email],["Telefon",u.phone],["Tug'ilgan sana",ru(u.birth)],["Yoshi",age],["Jinsi",u.gender],["Bonus",fmt(BONUS)+" so'm"],["Minimal balans",fmt(MIN)+" so'm"]].map(([a, v]) => `<div><span>${a}</span><b>${esc(v)}</b></div>`).join("");
+  $$(".cardsel").forEach(s => { s.innerHTML = S.cards.map(c => `<option value="${c.id}">${esc(c.name)} •••• ${esc(c.last4)}</option>`).join(""); });
+  $("[name=target].cardsel").selectedIndex = 1;
+  syncCats(); filterRows();
+}
+function syncCats() { $("#opCat").innerHTML = S.cats.filter(c => c.kind === $("#opKind").value).map(c => `<option>${esc(c.name)}</option>`).join(""); }
+function filterRows() { const q = $("#search").value.toLowerCase(), k = $("#kindFilter").value; $$("#rows tr").forEach(r => r.hidden = !(r.textContent.toLowerCase().includes(q) && (!k || r.dataset.kind === k))); }
+function enter() { $("#auth").hidden = true; $("#app").hidden = false; birthdayBonus(); save(); render(); scrollTo(0, 0); }
+$("#loginForm").onsubmit = e => { e.preventDefault(); enter(); };
+$("#regForm").onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); delete d.password; S.user = d; enter(); };
+$("#toReg").onclick = e => { e.preventDefault(); $("#loginForm").hidden = true; $("#regForm").hidden = false; };
+$("#toLogin").onclick = e => { e.preventDefault(); $("#regForm").hidden = true; $("#loginForm").hidden = false; };
+$("#logout").onclick = () => { $("#app").hidden = true; $("#auth").hidden = false; };
+let goalId;
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.open) $("#" + d.open).showModal();
+  if ("close" in d) b.closest("dialog").close();
+  if (d.op) { $("#opKind").value = d.op; syncCats(); $("#operation").showModal(); }
+  if (d.goal) { goalId = Number(d.goal); $("#goalAdd").showModal(); }
+  if (d.primary) { S.primary = Number(d.primary); save(); render(); }
+  if (d.delgoal && confirm("Maqsad o'chirilsinmi?")) { S.goals = S.goals.filter(g => g.id !== Number(d.delgoal)); save(); render(); }
+  if (d.delcard && confirm("Karta o'chirilsinmi?")) {
+    const c = card(d.delcard);
+    if (total() - c.balance < MIN) return say(`Balans ${fmt(MIN)} so'mdan kam bo'lmasligi kerak.`, true);
+    S.cards = S.cards.filter(x => x !== c); S.tx = S.tx.filter(t => t.card !== c.id && t.to !== c.id);
+    if (S.primary === c.id) S.primary = S.cards[0].id;
+    save(); render();
+  }
+  if (d.deltx && confirm("Amaliyot o'chirilsinmi?")) {
+    const t = S.tx.find(x => x.id === Number(d.deltx)), c = card(t.card);
+    if (t.kind === "expense") c.balance += t.amount;
+    else if (t.kind === "income") { if (c.balance < t.amount || total() - t.amount < MIN) return say("Balans yetarli emas, o'chirib bo'lmaydi.", true); c.balance -= t.amount; }
+    else { const to = card(t.to); if (to.balance < t.amount) return say("Kartada mablag' yetarli emas.", true); to.balance -= t.amount; c.balance += t.amount; }
+    S.tx = S.tx.filter(x => x !== t); save(); render();
+  }
+});
+function onForm(id, fn) {
+  $(`#${id} form`).onsubmit = e => {
+    e.preventDefault();
+    const error = fn(Object.fromEntries(new FormData(e.target)));
+    $("#" + id).close();
+    if (error) return say(error, true);
+    save(); render(); say("Saqlandi ✓");
+  };
+}
+onForm("operation", d => {
+  const c = card(d.card), a = num(d.amount);
+  if (!a) return "Summani kiriting.";
+  if (d.date > today) return "Kelajakdagi sana bo'lmasin.";
+  if (d.kind === "expense") { if (c.balance < a) return "Kartada mablag' yetarli emas."; if (total() - a < MIN) return `Balans ${fmt(MIN)} so'mdan kam bo'lmasligi kerak.`; c.balance -= a; }
+  else c.balance += a;
+  S.tx.push({id: S.nextId++, kind: d.kind, cat: d.category, amount: a, note: d.note, card: c.id, date: d.date || today});
+});
+onForm("transfer", d => {
+  const x = card(d.source), y = card(d.target), a = num(d.amount);
+  if (x === y) return "Ikki xil kartani tanlang.";
+  if (!a || x.balance < a) return "Summani tekshiring: kartada mablag' yetarli emas.";
+  x.balance -= a; y.balance += a;
+  S.tx.push({id: S.nextId++, kind:"transfer", amount: a, note: d.note, card: x.id, to: y.id, date: today});
+});
+onForm("card", d => { S.cards.push({id: S.nextId++, type: d.type, name: d.name, last4: d.number, expiry: d.expiry, balance: num(d.balance)}); });
+onForm("goal", d => { if (!num(d.target)) return "Kerakli summani kiriting."; S.goals.push({id: S.nextId++, icon: d.icon, name: d.name, target: num(d.target), saved: num(d.saved)}); });
+onForm("goalAdd", d => { S.goals.find(g => g.id === goalId).saved += num(d.amount); });
+onForm("category", d => { S.cats.push({name: d.icon + " " + d.name, kind: d.kind}); });
+$("#opKind").onchange = syncCats;
+$("#search").oninput = filterRows;
+$("#kindFilter").onchange = filterRows;
+$$("input.money").forEach(i => i.oninput = () => i.value = fmt(i.value.replace(/\D/g, "").slice(0, 13)));
+$("[name=date]").value = today; $("[name=date]").max = today;
+$("#csv").onclick = () => {
+  const safe = v => '"' + String(v).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"';
+  const rows = [["Sana","Turi","Turkum","Summa","Izoh"], ...S.tx.map(t => [t.date, KINDS[t.kind], t.cat || "", t.amount, t.note || ""])];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(safe).join(";")).join("\n")], {type:"text/csv"}));
+  a.download = "moliya.csv"; a.click();
+};
+</script>
+</body>
+</html>
